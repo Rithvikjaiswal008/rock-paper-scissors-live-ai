@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors — Live AI</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="app">
+    <!-- Minimal Header -->
+    <header class="header">
+      <h1>Rock · Paper · Scissors</h1>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div id="playerScoreBox" class="score-box you">
+        <span id="playerPointPop" class="point-pop you-pop" aria-hidden="true">+1</span>
+        <span class="score-name">YOU</span>
+        <strong id="playerScore">0</strong>
+      </div>
+
+      <div id="resultBadge" class="result-badge">
+        Press Start
+      </div>
+
+      <div id="cpuScoreBox" class="score-box robot">
+        <span id="cpuPointPop" class="point-pop robot-pop" aria-hidden="true">+1</span>
+        <span class="score-name">ROBOT</span>
+        <strong id="cpuScore">0</strong>
+      </div>
+    </section>
+
+    <!-- Live Split Arena -->
+    <main class="arena">
+      <!-- YOU (Live Webcam) -->
+      <section class="fighter">
+        <div class="fighter-label">
+          <span>YOU</span>
+          <span id="playerMoveChip" class="move-chip">Camera Off</span>
+        </div>
+        <div id="playerFrame" class="frame you-frame">
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <canvas id="webcamCanvas"></canvas>
+          <div id="playerIdle" class="idle-overlay">
+            <div class="idle-icon">📷</div>
+            <p>Click <strong>Start</strong> to play live</p>
+          </div>
+          <div id="playerShotBadge" class="shot-badge hidden"></div>
+          <div id="playerRoundPoint" class="round-point-pill hidden">+1 POINT</div>
+        </div>
+      </section>
+
+      <!-- CENTER COUNTDOWN (3 - 2 - 1 - SHOOT!) -->
+      <div class="center-col">
+        <div id="countdownCircle" class="countdown-circle">
+          <span id="countdownText">VS</span>
+        </div>
+      </div>
+
+      <!-- ROBOT (Ultralytics Dataset) -->
+      <section class="fighter">
+        <div class="fighter-label">
+          <span>ROBOT</span>
+          <span id="cpuMoveChip" class="move-chip">Ready</span>
+        </div>
+        <div id="cpuFrame" class="frame robot-frame">
+          <div id="cpuIdle" class="idle-overlay">
+            <div class="idle-icon">🤖</div>
+            <p>Shoots with you at 0</p>
+          </div>
+          <div id="cpuImageWrap" class="cpu-image-wrap hidden">
+            <img id="cpuImage" alt="Robot gesture from Ultralytics dataset" />
+            <div id="cpuBboxLayer" class="bbox-layer"></div>
+          </div>
+          <div id="cpuSvgFallback" class="idle-overlay hidden"></div>
+          <div id="cpuShotBadge" class="shot-badge hidden"></div>
+          <div id="cpuRoundPoint" class="round-point-pill hidden">+1 POINT</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ONLY Start and Stop Buttons -->
+    <footer class="controls">
+      <button id="startBtn" class="btn btn-start" type="button">Start</button>
+      <button id="stopBtn" class="btn btn-stop" type="button" disabled>Stop</button>
+    </footer>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
